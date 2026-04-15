@@ -34,15 +34,39 @@
 </head>
 <body>
     <div class="top-bar">
-        <form action="search.html" method="get">
-            <input type="text" name="T" placeholder="Search...">
-            <button type="submit">Search</button>
+        <form action="movie.html" method="get">
+            <input type="text" name="T" placeholder="Search movies...">
+            <button type="submit" class="btn btn-light">Search</button>
         </form>
+        <a class="btn home" href="index.html">Home
         <a class="btn about" href="about.html">About</a>
-        <a class="btn movies" href="movies.html">movies</a>
+        <a class="btn movies" href="movie.html">movies</a>
         <a class="btn series" href="series.html">series</a>
     </div>
+    <div class="search-section text-center mt-4">
+              
+        
+    </div>
+    <script>
+    
+ function search() {
 
+    let input = document.getElementById("searchInput").value.toLowerCase();
+
+    const movies = {
+        "The boys": "movies.html"
+    };
+
+    for (let movie in movies) {
+        if (input.includes(movie)) {
+            window.location.href = movies[movie];
+            return;
+        }
+    }
+
+    alert("Movie not found");
+}
+</script>
     <div class="welcome-section">
         <h1>Welcome to MOVIE.HD</h1>
         <p>Discover and explore your favorite movies and TV series</p>
